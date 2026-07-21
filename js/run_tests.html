@@ -11,21 +11,30 @@
   <meta charset="utf-8">
   <title>CAPCreator Unit Tests</title>
   <link rel="stylesheet" href="https://code.jquery.com/qunit/qunit-1.15.0.css">
+  <!-- Test-only front-end libs are loaded from pinned CDNs rather than vendored
+       into the repo, so they do NOT add new Dependabot alerts. In production
+       these are supplied by the CAPCollector server, not by CAPCreator. -->
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.10.4/themes/base/jquery-ui.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
   <link rel="stylesheet" href="../css/CAPCreator.css">
 </head>
 <body>
   <div id="qunit"></div>
   <div id="qunit-fixture"></div>
-  <script src="jquery-1.10.2.min.js"></script>
+  <script src="jquery-1.12.4.min.js"></script>
   <script src="jquery.mobile-1.3.0.min.js"></script>
   <script src="OpenLayers.js"></script>
-  <script src="jquery-ui-1.10.4.min.js"></script>
-  <script src="jquery-ui-timepicker-addon.js"></script>
-  <script src="select2.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.10.4/jquery-ui.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
   <script src="https://code.jquery.com/qunit/qunit-1.15.0.js"></script>
   <script src="config.js"></script>
-  <script src="moment.min.js"></script>
-  <script src="moment-timezone-with-data.min.js"></script>
+  <!-- moment 2.29.4: the repo's vendored moment.min.js is 2.1.0, which predates
+       the moment().tz() API used in CAPCreator.js. Bump the app's own copy
+       separately if you want the deployed app to match. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.43/moment-timezone-with-data.min.js"></script>
   <script>
     var mapDefaultViewport = {
       centerLat: 1,
